@@ -1,0 +1,268 @@
+part(0,"Part")
+{
+ /* User defined tab page */
+
+ 
+ 
+ tab_page("PNLK_TAB_123")
+{
+ attribute("PNLKLABEL1", "Маркировка для сэндвич панели", label, "%s", no, none, "0.0", "0.0")
+ attribute("SendvichNAME", "Название для подписи [SendvichNAME]", string, "%s", no, none, "0,0", "0,0")
+{
+	value("",0)
+}
+ attribute("SendvichMarka", "[SendvichMarka]Марка полная вручную", string, "%s", no, none, "0,0", "0,0")
+{
+	value("",0)
+}
+
+ attribute("pnlkSendvichMarka", "[pnlkSendvichMarka]Марка полная вручную", string, "%s", no, none, "0,0", "0,0")
+{
+	value("",0)
+}
+
+
+ attribute("SendvichTip", "[SendvichTip] Тип панели", string, "%s", no, none, "0,0", "0,0")
+{
+	value("ТСП",1)
+}
+
+ attribute("SendvichZamok", "[SendvichZamok]Вид замка (Z, S, K) ", string, "%s", no, none, "0,0", "0,0")
+{
+	value("Z",1)
+}
+
+ attribute("SendvichFrontProfil", "[SendvichFrontProfil]Вид профилирования наружной облицовки (Г, В, Т, Н)", string, "%s", no, none, "0,0", "0,0")
+{
+	value("Г",1)
+}
+
+ attribute("SendvichBackProfil", "[SendvichBackProfil]Вид профилирования внутренней облицовки (Г, В, Т, Н)", string, "%s", no, none, "0,0", "0,0")
+{
+	value("Г",1)
+}
+
+ attribute("SendvichUteplitel", "[SendvichUteplitel]Вид сердечника (утеплителя)", string, "%s", no, none, "0,0", "0,0")
+{
+	value("МВ",1)
+}
+
+ attribute("SFrontMaterial", "[SFrontMaterial]Обозначение материала наружной облицовки", string, "%s", no, none, "0,0", "0,0")
+{
+	value("ПЭ",1)
+}
+
+/* attribute("PNLKLABEL1", "Цвет наружный и внутренней граней сэндвич панели", label, "%s", no, none, "0.0", "0.0") */
+
+ attribute("SFrontColor", "[SFrontColor] цвет снаружи", string, "%s", yes, none, "0,0", "0,0")
+{
+	value("RAL 5005",1)
+}
+
+ attribute("SFrontMatTolschina", "[SFrontMatTolschina]Толщина наружного покрытия (краски)", string, "%s", no, none, "0,0", "0,0")
+{
+	value("0,5",1)
+}
+
+ attribute("SBackMaterial", "[SBackMaterial]Обозначение материала внутренней облицовки", string, "%s", no, none, "0,0", "0,0")
+{
+	value("ПЭ",1)
+}
+
+ attribute("SBackColor", "[SBackColor] цвет внутри", string, "%s", yes, none, "0,0", "0,0")
+{
+	value("RAL 9003",1)
+}
+
+ attribute("SBackMatTolschina", "[SBackMatTolschina]Толщина внутреннего покрытия (краски)", string, "%s", no, none, "0,0", "0,0")
+{
+	value("0,5",1)
+}
+
+ attribute("SendvichKlass", "[SendvichKlass]Класс панели (1, 2)", string, "%s", no, none, "0,0", "0,0")
+{
+	value("1-й класс",1)
+}
+
+ attribute("SendvichGOST", "[SendvichGOST]ГОСТ", string, "%s", no, none, "0,0", "0,0")
+{
+	value("ГОСТ 32603-2021",1)
+}
+
+
+
+
+
+ /* Атрибуты для сэндвич панелей */
+ attribute("pnlkComment", "[pnlkComment]Примечание к сэндвич панели", string, "%s", no, none, "0,0", "0,0")
+{
+	value("",0)
+}
+
+ attribute("pnlkComment1", "[pnlkComment1](максимум 79 символов)", string, "%s", yes, none, "0,0", "0,0")
+{
+	value("",0)
+}
+ attribute("pnlkComment2", "[pnlkComment2](максимум 79 символов)", string, "%s", yes, none, "0,0", "0,0")
+{
+	value("",0)
+}
+ attribute("pnlkComment3", "[pnlkComment3](максимум 79 символов)", string, "%s", yes, none, "0,0", "0,0")
+{
+	value("",0)
+}
+
+attribute("pnlkUchet", "[pnlkUchet]Учитывать в спецификациях", option, "%d", no, none, "0,0", "0,0")
+{
+	value("Да",1)
+	value("Нет",0)
+}
+
+
+ attribute("PNLKLABEL2_1", "   ", label, "%s", no, none, "0.0", "0.0")
+ attribute("PNLKLABEL2_2", "   ", label, "%s", no, none, "0.0", "0.0")
+ attribute("PNLKLABEL2", "ТСП-Z-100-1190-Г-Г-MB (ПЭ-RAL 5005-0,5/ПЭ-RAL 9003-0,5)-1-й класс - ГОСТ 32603-2021", label, "%s", no, none, "0.0", "0.0")
+ attribute("PNLKLABEL2_3", "   ", label, "%s", no, none, "0.0", "0.0")
+ attribute("PNLKLABEL3", "Пример условного обозначения:", label, "%s", no, none, "0.0", "0.0")
+ attribute("PNLKLABEL4", " трехслойной сэндвич-панели (ТСП),", label, "%s", no, none, "0.0", "0.0")
+ attribute("PNLKLABEL5", " с замком (Z),", label, "%s", no, none, "0.0", "0.0")
+ attribute("PNLKLABEL6", " условной толщиной 100 мм,", label, "%s", no, none, "0.0", "0.0")
+ attribute("PNLKLABEL7", " рабочей шириной 1190 мм,", label, "%s", no, none, "0.0", "0.0")
+ attribute("PNLKLABEL8", " с наружной гладкой облицовкой (Г), облицовкой волной (В), облицовкой трапецией (Т), облицовкой накаткой (Н)", label, "%s", no, none, "0.0", "0.0")
+ attribute("PNLKLABEL9", " с внутренней облицовкой трапеция (Т),", label, "%s", no, none, "0.0", "0.0")
+ attribute("PNLKLABEL10", " с сердечником из минеральной ваты (МВ)", label, "%s", no, none, "0.0", "0.0")
+ attribute("PNLKLABEL11", " с наружной облицовкой: покрытие — полиэстер (ПЭ), цвет — [RAL 5005 (синий)], толщина металла — 0,5 мм;", label, "%s", no, none, "0.0", "0.0")
+ attribute("PNLKLABEL12", " с внутренней облицовкой: покрытие — полиэстер (ПЭ), цвет — [RAL 9003 (белый)] и толщина металла — 0,5 мм,", label, "%s", no, none, "0.0", "0.0")
+ attribute("PNLKLABEL13", " 1-го класса, по ГОСТ 32603— 2021", label, "%s", no, none, "0.0", "0.0")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+ tab_page("PNLK_TAB_123", "pnlk Вкладка_124", 1)
+ modify (1)
+ 
+}
+
+
+
+
+
+
+
+
+/* Metall */
+ /***************************************************************************/
+ /* Column attributes */
+ /***************************************************************************/
+ column(0,"j_column")
+{
+ /* Reference to the user defined tab page that is defined above in */
+ /* the part() section: */
+ tab_page("PNLK_TAB_123", "pnlk Вкладка_126", 1)
+ modify (1)
+}
+ 
+/***************************************************************************/
+/* Beam attributes  */
+/***************************************************************************/
+beam(0,"j_beam")
+{
+ tab_page("PNLK_TAB_123", "pnlk Вкладка_125", 1)
+ modify (1)
+}
+
+/***************************************************************************/
+/* Contour plate attributes (Сталь. Контурная пластина) */
+/***************************************************************************/
+contourplate(0,"j_contour_plate")
+{
+ tab_page("PNLK_TAB_123", "pnlk Вкладка_127", 1)
+ modify (1)
+}
+
+/***************************************************************************/
+/* Bent plate attributes (Сталь. Гнутая пластина по деталям) */
+/***************************************************************************/
+bentplate(0,"j_bent_plate")
+{
+
+}
+
+/***************************************************************************/
+/* Folded plate attributes (Сталь. Гнутая пластина по граням)*/
+/***************************************************************************/
+foldedplate(0,"j_folded_plate")
+{
+
+}
+
+
+/* Concrete */
+/***************************************************************************/
+/* Concrete beam attributes  Бетонная балка                                */
+/***************************************************************************/
+concrete_beam(0,"Concrete beam")
+{
+
+}
+/***************************************************************************/
+/* Concrete column attributes  Бетонная колонна                            */
+/***************************************************************************/
+concrete_column(0,"Concrete column")
+{ 
+
+}
+/***************************************************************************/
+/* Concrete pad footing attributes  Бетонный фундамент                     */
+/***************************************************************************/
+pad_footing(0,"j_Pad_Footing")
+{
+
+}
+/***************************************************************************/
+/* Concrete strip footing attributes  Бетонный ленточный фундамент         */
+/***************************************************************************/
+strip_footing(0,"j_Strip_Footing")
+{
+
+}
+/***************************************************************************/
+/* Concrete panel attributes  Бетонная панель                              */
+/***************************************************************************/
+
+concrete_panel(0,"j_Panel")
+{
+
+}
+/***************************************************************************/
+/* Concrete slab attributes  Бетонная плита                                */
+/***************************************************************************/
+
+concrete_slab(0,"j_Slab")
+{
+
+}
+
+/***************************************************************************/
+/* Drawing attributes - GA (Чертеж общего вида) */
+/***************************************************************************/
+gadrawing(0,"j_GA_drawing")
+{
+
+}
