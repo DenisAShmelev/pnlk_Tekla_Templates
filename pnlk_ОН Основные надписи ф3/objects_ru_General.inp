@@ -1,0 +1,1133 @@
+/*****************************************************************************
+object(int dummy_number, char *object_name)
+{
+
+    attribute( char *attribute_name,
+               char *label_text,
+               int   value_type,
+               char *field_format,
+               int   special_flag, 
+               int   check_switch,
+               char *attribute_value_max,
+               char *attribute_value_min )
+    {
+        value( char *attribute_value,
+               int   default_switch )
+    }
+    modify( int modify_type )
+}
+
+where object is part, welding or bolt
+
+****************************************************************************/
+
+/*---------------------------------------------------------------------------
+object(int *dummy_number, char *object_name)
+
+dummy_number:       dummy parameter
+object_name:        unique name for object (part || bolt || welding ...)
+
+---------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------
+attribute( char *attribute_name,
+           char *label_text,
+           int   value_type,
+           char *field_format,
+           int   special_flag, 
+           int   check_switch,
+           char *attribute_value_max,
+           char *attribute_value_min )
+
+     attribute_name: unique name of attribute,
+                     used for inquiring attribute value
+         label_text: label text shown in dialog
+         value_type: integer || float || string || option || label || material ||
+                     profile || file_in || file_out || bolt_standard || bolt_size ||
+                     ratio || strain || angle || deformation || dimension ||
+                     radiusofinertia || area || areaperlength || sectionmodulus ||
+                     momentofinertia || torsionconstant || warpingconstant ||
+                     force || weight || distribload || springconstant || surfaceload
+                     strength || modulus || density || moment || distribmoment ||
+                     rotspringconst || temperature || thermdilatcoeff
+       field_format: C-like format definition for dialog field
+       special_flag: yes || no
+                     For parts         : consider in numering
+                     For drawings      : display the attribute's value in drawing list
+                     For other elements: (no effect)
+
+                     Note: Special flag is not considered for attribute "FixedMainView".
+
+       check_switch: none || check_max || check_min || check_maxmin
+attribute_value_max: allowed maximum value of attribute
+attribute_value_min: allowed minimum value of attribute
+---------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------
+value( char *attribute_value,
+       int   default_switch )
+
+attribute_value:     value of attribute
+default_switch:      In case of option menu attribute one of the values
+                     can be set to default value. If none is set to default
+                     the first one is taken. In case of value field
+                     default has no meaning (value is always default).
+                      	2 for default, which is not stored to the database
+                        1 for default, which is stored to the database
+                        0 for no default
+		     2 is recommended instead of 1 to avoid unnecessarily
+		     increasing the database size.
+
+---------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------
+modify( int modify_type )
+
+modify_type:         0 modify not possible
+                     1 modify is possible
+---------------------------------------------------------------------------*/
+
+
+/***************************************************************************/
+/* User defined attributes for objects */
+/***************************************************************************/
+
+/***************************************************************************/
+/* Part attributes  */
+/***************************************************************************/
+part(0,"Part")
+{
+	tab_page("RU_TAB_TTB_НЕ_ОТОБРАЖАТЬ")
+		{
+			picture("rus_Forma_F3_drawing", 0, 0, 15, 125)
+			parameter("", "RU_TTB1", string, text, 1140, 155, 500)
+			parameter("", "RU_TTB4_1", string, text, 840, 450, 375)
+			parameter("", "RU_TTB4_2", string, text, 840, 490, 375)
+			parameter("", "RU_TTB4_3", string, text, 840, 530, 375)
+			attribute("RU_TTB7", "", string, "%s", yes, none, "0.0", "0.0",1410, 390, 80) 
+			{
+			value("", 0)
+			}
+			attribute("RU_TTB_DRW_NAM_OUT", "", option,"%s", no, none,"0.0", "0.0",640,450,150)
+			{
+				value("По строкам", 1)
+				value("Объединить", 0)
+			}
+			attribute("RU_TTB_DRW_NAM_DAT", "", option,"%s", no, none,"0.0", "0.0",640,490,150,"toggle_field:RU_TTB4_1=1;RU_TTB4_2=1;RU_TTB4_3=1")
+			{
+				value("Пользовательские поля", 1)
+				value("Заголовок 1,2,3", 0)
+			}
+			parameter("", "RU_TTB_LNM11", string, text, 235, 530, 140)
+			parameter("", "RU_TTB_POS11", string, text, 50, 530, 140)
+			parameter("", "RU_TTB_LNM10", string, text, 235, 490, 140)
+			parameter("", "RU_TTB_POS10", string, text, 50, 490, 140)
+			parameter("", "RU_TTB_LNM9", string, text, 235, 450, 140)
+			parameter("", "RU_TTB_POS9", string, text, 50, 450, 140)
+			parameter("", "RU_TTB_LNM8", string, text, 235, 410, 140)
+			parameter("", "RU_TTB_POS8", string, text, 50, 410, 140)
+			parameter("", "RU_TTB_LNM7", string, text, 235, 370, 140)
+			parameter("", "RU_TTB_POS7", string, text, 50, 370, 140)
+			parameter("", "RU_TTB_LNM6", string, text, 235, 330, 140)
+			parameter("", "RU_TTB_POS6", string, text, 50, 330, 140)
+			attribute("","Марка комплекта чертежей",label,"%s",none,none,"0","0", 25, 90)
+			attribute("RU_TTB_DRW_SET_MRK", "", string, "%s", yes, none, "0.0", "0.0",300, 90, 80)
+				{
+				value("", 0)
+				}
+			picture("rus_Nomer_lista_drawing", 0, 0, 1528, 0)
+			attribute("RU_TTB_SHT_NMB_ADD", "", string, "%s", yes, none, "0.0", "0.0",1600, 10, 80) 
+				{
+				value("", 0)
+				}
+		}
+	
+	tab_page("RU_TAB_FN1")
+		{
+			picture("rus_nagruzki_na_fundamenty", 0, 0, 0, 0)
+			parameter("", "RU_FN1_LCT", string, text, 30, 180, 60)
+			parameter("", "RU_FN1_MRK", string, text, 130, 180, 60)
+			parameter("", "RU_FN1_DWN_MAX_N", string, text, 526, 105, 67)
+			parameter("", "RU_FN1_UP_MAX_N", string, text, 630, 105, 67)
+			parameter("", "RU_FN1_DWN_MIN_N", string, text, 724, 105, 67)
+			parameter("", "RU_FN1_UP_MIN_N", string, text, 820, 105, 67)
+			parameter("", "RU_FN1_WND_N", string, text, 940, 105, 67)
+			parameter("", "RU_FN1_DWN_MAX_MX", string, text, 526, 150, 67)
+			parameter("", "RU_FN1_UP_MAX_MX", string, text, 630, 150, 67)
+			parameter("", "RU_FN1_DWN_MIN_MX", string, text, 724, 150, 67)
+			parameter("", "RU_FN1_UP_MIN_MX", string, text, 820, 150, 67)
+			parameter("", "RU_FN1_WND_MX", string, text, 940, 150, 67)
+			parameter("", "RU_FN1_DWN_MAX_MY", string, text, 526, 195, 67)
+			parameter("", "RU_FN1_UP_MAX_MY", string, text, 630, 195, 67)
+			parameter("", "RU_FN1_DWN_MIN_MY", string, text, 724, 195, 67)
+			parameter("", "RU_FN1_UP_MIN_MY", string, text, 820, 195, 67)
+			parameter("", "RU_FN1_WND_MY", string, text, 940, 195, 67)
+			parameter("", "RU_FN1_DWN_MAX_QX", string, text, 526, 240, 67)
+			parameter("", "RU_FN1_UP_MAX_QX", string, text, 630, 240, 67)
+			parameter("", "RU_FN1_DWN_MIN_QX", string, text, 724, 240, 67)
+			parameter("", "RU_FN1_UP_MIN_QX", string, text, 820, 240, 67)
+			parameter("", "RU_FN1_WND_QX", string, text, 940, 240, 67)
+			parameter("", "RU_FN1_DWN_MAX_QY", string, text, 526, 285, 67)
+			parameter("", "RU_FN1_UP_MAX_QY", string, text, 630, 285, 67)
+			parameter("", "RU_FN1_DWN_MIN_QY", string, text, 724, 285, 67)
+			parameter("", "RU_FN1_UP_MIN_QY", string, text, 820, 285, 67)
+			parameter("", "RU_FN1_WND_QY", string, text, 940, 285, 67)
+			parameter("", "RU_FN1_CMM", string, text, 1080, 180, 80)
+		}
+tab_page("RU_TAB_BOM")
+	{
+		attribute("", "Элементы конструкций для спецификации металлопроката по ГОСТ 21.502 форма 2", label, "%s", no, none, "0.0", "0.0")
+		attribute("RU_BOM_CTG", "Категория", string, "%s", no, none,"0.0", "0.0")
+		{
+			value("", 0)
+		}
+	}
+ tab_page("RU_TAB_BOE")
+	{
+		attribute("", "Заполнение ведомости элементов по ГОСТ 21.502 форма 1", label, "%s", no, none, "0.0", "0.0")
+				
+		attribute("RU_BOE_PRF_TYP", "Сложное сечение", option,"%s", no, none,"0.0", "0.0")
+		{
+			value("j_No", 2)
+			value("j_Yes", 0)
+		}
+		attribute("RU_BOE_EMP_LIN_QNT", "Количество пустых строк", string, "%s", no, none,"0.0", "0.0")
+		{
+			value("", 0)
+		}
+		attribute("RU_BOE_PRF_DRW", "Сечение сложное на другом листе", option,"%s", no, none,"0.0", "0.0")
+		{
+			value("j_No", 2)
+			value("j_Yes", 0)
+		}
+		attribute("", "Усилие для прикрепления", label, "%s", no, none, "0.0", "0.0")
+		attribute("RU_BOE_STR_A", "А - Реакция в опорном сечении, кН", string, "%s", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		
+		attribute("RU_BOE_STR_N", "N - Продольное усилие, кН", string, "%s", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		
+		attribute("RU_BOE_STR_M", "M - Изгибающий момент, кН*м", string, "%s", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		
+		attribute("RU_BOE_CMM", "Примечание", string, "%s", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+	}		
+ tab_page("RU_TAB_SKJ")
+	{
+		attribute("", "Влияет на таблицы ЖБИ", label, "%s", no, none, "0.0", "0.0")
+		attribute("RU_SKJ_WGH", "Масса в спецификации", option,"%s", no, none,"0.0", "0.0")
+		{
+			value("", 2)
+			value("Стандартная", 0)
+			value("Расчётная", 0)
+		}
+		attribute("RU_SKJ_TTL", "Вывод наименования", option,"%s", no, none,"0.0", "0.0")
+		{
+			value("", 2)
+			value("Стандартно", 0)
+			value("По ГОСТ 34028-2016", 0)
+		}
+	}		
+tab_page("RU_TAB_FN1","Нагрузки на фундаменты",31)
+tab_page("RU_TAB_TTB","456 Заполнение штампа",11)
+tab_page("RU_TAB_BOE","Ведомость элементов",89)
+tab_page("RU_TAB_BOM","СМ",88)
+tab_page("RU_TAB_SKJ","Спецификация КЖИ",87) 
+modify(1)
+}
+
+/***************************************************************************/
+/* Beam attributes  */
+/***************************************************************************/
+beam(0,"Beam")
+{
+	tab_page("RU_TAB_BOE","Ведомость элементов",89)
+	tab_page("RU_TAB_BOM","СМ",88) 
+
+modify(1)
+}		  
+/***************************************************************************/
+/* Column attributes  */
+/***************************************************************************/
+
+column(0,"Column")
+{
+	tab_page("RU_TAB_FN1","Нагрузки на фундаменты",31)
+	tab_page("RU_TAB_BOE","Ведомость элементов",89)
+	tab_page("RU_TAB_BOM","СМ",88) 
+
+modify(1)
+}
+/***************************************************************************/
+/* Beam/Orthogonal attributes  */
+/***************************************************************************/
+beamortho(0,"Beam/orthogonal")
+{
+	tab_page("RU_TAB_BOE","Ведомость элементов",89)
+	tab_page("RU_TAB_BOM","СМ",88) 
+
+modify(1)
+}
+/***************************************************************************/
+/* Spiral beam attributes  */
+/***************************************************************************/
+spiral_beam(0,"j_spiral_beam")
+{
+	tab_page("RU_TAB_BOE","Ведомость элементов",89)
+	tab_page("RU_TAB_BOM","СМ",88) 
+
+modify(1)
+}
+/***************************************************************************/
+/* Twin profile attributes  */
+/***************************************************************************/
+twinprofile(0,"Twin profile")
+{
+	tab_page("RU_TAB_BOE","Ведомость элементов",89)
+	tab_page("RU_TAB_BOM","СМ",88) 
+
+modify(1)
+}
+/***************************************************************************/
+/* Contour plate attributes  */
+/***************************************************************************/
+contourplate(0,"сontour_plate")
+{
+	tab_page("RU_TAB_BOE","Ведомость элементов",89)
+	tab_page("RU_TAB_BOM","СМ",88) 
+
+modify(1)
+}
+/***************************************************************************/
+/* Bent plate attributes  */
+/***************************************************************************/
+bentplate(0,"j_bent_plate")
+{
+	tab_page("RU_TAB_BOE","Ведомость элементов",89)
+	tab_page("RU_TAB_BOM","СМ",88) 
+
+modify(1)
+}
+/***************************************************************************/
+/* Folded plate attributes  */
+/***************************************************************************/
+foldedplate(0,"j_folded_plate")
+{
+	tab_page("RU_TAB_BOE","Ведомость элементов",89)
+	tab_page("RU_TAB_BOM","СМ",88) 
+
+modify(1)
+}
+/***************************************************************************/
+/* Lofted plate attributes  */
+/***************************************************************************/
+loftedplate(0,"j_lofted_plate")
+{
+	tab_page("RU_TAB_BOE","Ведомость элементов",89)
+	tab_page("RU_TAB_BOM","СМ",88) 
+
+modify(1)
+}
+/***************************************************************************/
+/* Concrete beam attributes  */
+/***************************************************************************/
+
+/***************************************************************************/
+/* Concrete spiral beam attributes  */
+/***************************************************************************/
+
+/***************************************************************************/
+/* Concrete column attributes                                              */
+/***************************************************************************/
+
+/***************************************************************************/
+/* Concrete pad footing attributes                                         */
+/***************************************************************************/
+
+/***************************************************************************/
+/* Concrete strip footing attributes                                       */
+/***************************************************************************/
+
+/***************************************************************************/
+/* Concrete panel attributes                                               */
+/***************************************************************************/
+
+/***************************************************************************/
+/* Concrete slab attributes                                                */
+/***************************************************************************/
+
+/***************************************************************************/
+/* Reinforcing bar attributes                                              */
+/***************************************************************************/
+
+/***************************************************************************/
+/* Surfacing attributes                                                    */
+/***************************************************************************/
+
+/***************************************************************************/
+/* welding attributes */
+/***************************************************************************/
+welding(0,"j_welding")
+{
+	tab_page("","Таблица сварных швов",10)
+	{
+		attribute("RU_WLD_NMB", "Номер сварного шва ", string, "%s", no, none, "0.0", "0.0") 
+		{
+			value("", 0)
+		}
+		
+		attribute("RU_WLD_GST", "ГОСТ ", option,"%s", no, none,"0.0", "0.0")
+		{
+			value("", 2)
+			value("ГОСТ 5264-80", 0)
+			value("ГОСТ 11534-75", 0)
+			value("ГОСТ 8713-79", 0)
+			value("ГОСТ 11533-75", 0)
+			value("ГОСТ 14471-76", 0)
+			value("ГОСТ 23518-79", 0)
+			value("ГОСТ 14776-79", 0)
+			value("ГОСТ 15164-78", 0)
+			value("ГОСТ 15878-79", 0)
+		}
+		
+		attribute("RU_WLD_TYP", "Вид соединения ", option,"%s", no, none,"0.0", "0.0",374,55,160,"toggle_field:RU_WLD_TYP_C=0,2,3,4;RU_WLD_TYP_Y=0,1,3,4;RU_WLD_TYP_T=0,1,2,4;RU_WLD_TYP_H=0,1,2,3")
+		{
+			value("", 2)
+			value("Стыковое", 0)
+			value("Угловое", 0)
+			value("Тавровое", 0)
+			value("Нахлесточное", 0)
+		}
+		
+		attribute("RU_WLD_TYP_C", "Стыковое ", option,"%s", no, none,"0.0", "0.0")
+		{
+			value("", 2)
+			value("С1", 0)
+			value("С2", 0)
+			value("С3", 0)
+			value("С4", 0)
+			value("С5", 0)
+			value("С6", 0)
+			value("С7", 0)
+			value("С8", 0)
+			value("С9", 0)
+			value("С10", 0)
+			value("С11", 0)
+			value("С12", 0)
+			value("С13", 0)
+			value("С14", 0)
+			value("С15", 0)
+			value("С16", 0)
+			value("С17", 0)
+			value("С18", 0)
+			value("С19", 0)
+			value("С20", 0)
+			value("С21", 0)
+			value("С22", 0)
+			value("С23", 0)
+			value("С24", 0)
+			value("С25", 0)
+			value("С26", 0)
+			value("С27", 0)
+			value("С28", 0)
+			value("С29", 0)
+			value("С30", 0)
+			value("С31", 0)
+			value("С32", 0)
+			value("С33", 0)
+			value("С34", 0)
+			value("С35", 0)
+			value("С36", 0)
+			value("С37", 0)
+			value("С38", 0)
+			value("С39", 0)
+			value("С40", 0)
+			value("С41", 0)
+			value("С42", 0)
+			value("С43", 0)
+			value("С45", 0)
+			value("С47", 0)
+		}
+		
+		attribute("RU_WLD_TYP_Y", "Угловое ", option,"%s", no, none,"0.0", "0.0")
+		{
+			value("", 2)
+			value("У1", 0)
+			value("У2", 0)
+			value("У3", 0)
+			value("У4", 0)
+			value("У5", 0)
+			value("У6", 0)
+			value("У7", 0)
+			value("У8", 0)
+			value("У9", 0)
+			value("У10", 0)
+		}
+		
+		attribute("RU_WLD_TYP_T", "Тавровое ", option,"%s", no, none,"0.0", "0.0")
+		{
+			value("", 2)
+			value("Т1", 0)
+			value("Т2", 0)
+			value("Т3", 0)
+			value("Т5", 0)
+			value("Т6", 0)
+			value("Т7", 0)
+			value("Т8", 0)
+			value("Т9", 0)
+		}
+		
+		attribute("RU_WLD_TYP_H", "Нахлесточное ", option,"%s", no, none,"0.0", "0.0")
+		{
+			value("", 2)
+			value("H1", 0)
+			value("H2", 0)
+			value("H3", 0)
+			value("H4", 0)
+			value("H5", 0)
+			value("H6", 0)
+		}
+		
+		attribute("RU_WLD_PRC_TYP", "Способ сварки ", string, "%s", no, none, "0.0", "0.0") 
+		{
+			value("", 0)
+		}
+		
+		attribute("RU_WLD_FRM", "Тип прерывистого шва", option,"%s", no, none,"0.0", "0.0",374,225,160,"toggle_field:RU_WLD_LNT=0;RU_WLD_STP=0")
+		{
+			value("", 2)
+			value("Цепной", 0)
+			value("Шахматный", 0)
+		}
+		
+		attribute("RU_WLD_LNT", "Длина участка", string, "%s", no, none, "0.0", "0.0") 
+		{
+			value("", 0)
+		}
+		
+		attribute("RU_WLD_STP", "Шаг", string, "%s", no, none, "0.0", "0.0") 
+		{
+			value("", 0)
+		}
+		
+		attribute("RU_WLD_CTG", "кат ", option,"%s", no, none,"0.0", "0.0")
+		{
+			value("", 2)
+			value("I", 0)
+			value("II", 0)
+			value("III-1", 0)
+			value("III-2", 0)
+			value("IV-1", 0)
+			value("IV-2", 0)
+		}
+		
+		attribute("RU_WLD_PLT_NMB", "Кол-во выводных планок ", string, "%s", no, none, "0.0", "0.0") 
+		{
+			value("", 0)
+		}
+		attribute("RU_WLD_CMM", "Примечание ", string, "%s", no, none, "0.0", "0.0") 
+		{
+			value("", 0)
+		}
+	}
+	
+modify(1)
+}
+/***************************************************************************/
+/* Bolt attributes */
+/***************************************************************************/
+bolt(0,"j_bolt")
+{
+	tab_page("","Мех. свойства болта и гайки",10)
+		{
+			attribute("","Болт",label,"%s",none,none,"0","0", 20, 0)
+			attribute("RU_BLT_SPF", "Исполнение", option,"%s", no, none,"0.0", "0.0")
+			{
+				value("", 2)
+				value("1", 0)
+				value("2", 0)
+				value("3", 0)
+				value("4", 0)
+				value("1.2", 0)
+				value("1.3", 0)
+				value("2.1", 0)
+				value("2.2", 0)
+				value("2.3", 0)
+			}
+			
+			attribute("RU_BLT_THR_STP", "Шаг резьбы", string,"%s", no, none,"0.0", "0.0")
+			{
+				value("", 0)
+			}
+			
+			attribute("RU_BLT_THR_HND", "Направление резьбы", option,"%s", no, none,"0.0", "0.0")
+			{
+				value("", 2)
+				value("Левая", 0)
+			}
+			
+			attribute("RU_BLT_THR_TLR", "Поле допуска резьбы", option,"%s", no, none,"0.0", "0.0")
+			{
+				value("", 2)
+				value("6g", 0)
+				value("6e", 0)
+				value("8g", 0)
+				value("8e", 0)
+			}   
+			
+			attribute("DELETE_B_k", "Класс прочности", option,"%s", no, none,"0.0", "0.0")
+			{
+				value("", 2)
+				value(".36", 0)
+				value(".46", 0)
+				value(".48", 0)
+				value(".56", 0)
+				value(".58", 0)
+				value(".66", 0)
+				value(".68", 0)
+				value(".88", 0)
+				value(".98", 0)
+				value(".109", 0)
+				value(".129", 0)
+			}
+			
+			attribute("DELETE_B_m", "Сталь марки", string, "%s", no, none, "0.0", "0.0")
+			{
+				value("", 0)
+			}
+			
+			attribute("DELETE_B_ki", "Климатическое исполнение (ГОСТ 52644-2006)", option,"%s", no, none,"0.0", "0.0")
+			{
+				value("", 2)
+				value("У", 0)
+				value("ХЛ", 0)
+			}
+			
+			attribute("RU_BLT_TRT", "Вид и толщина покрытия,мкм", string, "%s", no, none, "0.0", "0.0")
+			{
+				value("", 0)
+			}
+			
+			attribute("RU_BLT_AFL", "Размер 'под ключ'", option,"%s", no, none,"0.0", "0.0")
+			{
+				value("", 2)
+				value("Да", 0)
+			}
+			
+			attribute("RU_BLT_CMM", "Примечание", string, "%s", no, none, "0.0", "0.0")
+			{
+				value("", 0)
+			}
+			
+			attribute("","",label,"%s",none,none,"0","0")
+			attribute("","Гайка",label,"%s",none,none,"0","0")
+			attribute("RU_NUT_SPF", "Исполнение", option,"%s", no, none,"0.0", "0.0")
+			{
+				value("", 2)
+				value("1", 0)
+				value("2", 0)
+				value("3", 0)
+			}
+			
+			attribute("RU_NUT_THR_STP", "Шаг резьбы", string,"%s", no, none,"0.0", "0.0")
+			{
+				value("", 0)
+			}
+			
+			attribute("RU_NUT_THR_HND", "Направление резьбы", option,"%s", no, none,"0.0", "0.0")
+			{
+				value("", 2)
+				value("Левая", 0)
+			}
+			
+			attribute("RU_NUT_THR_TLR", "Поле допуска резьбы", option,"%s", no, none,"0.0", "0.0")
+			{
+				value("", 2)
+				value("6H", 0)
+				value("6G", 0)
+				value("7H", 0)
+				value("7G", 0)
+			}
+					
+			attribute("DELETE_N_k", "Класс прочности", option,"%s", no, none,"0.0", "0.0")
+			{
+				value("", 2)
+				value("04", 0)
+				value("05", 0)
+				value("4", 0)
+				value("5", 0)
+				value("6", 0)
+				value("8", 0)
+				value("9", 0)
+				value("10", 0)
+				value("12", 0)
+			}
+			
+			attribute("DELETE_N_m", "Сталь марки", string, "%s", no, none, "0.0", "0.0")
+			{
+				value("", 0)
+			}
+			
+			attribute("DELETE_N_ki", "Климатическое исполнение (ГОСТ 52645-2006)", option,"%s", no, none,"0.0", "0.0")
+			{
+				value("", 2)
+				value("У", 0)
+				value("ХЛ", 0)
+			}
+			
+			attribute("RU_NUT_TRT", "Вид и толщина покрытия,мкм", string, "%s", no, none, "0.0", "0.0")
+			{
+				value("", 0)
+			}
+			attribute("RU_NUT_AFL", "Размер 'под ключ'", option,"%s", no, none,"0.0", "0.0")
+			{
+				value("", 2)
+				value("Да", 0)
+			}
+			attribute("RU_NUT_CMM", "Примечание", string, "%s", no, none, "0.0", "0.0")
+			{
+				value("", 0)
+			}
+		}
+		
+	tab_page("","Мех. свойства шайб",11)
+	{
+		attribute("","Шайба",label,"%s",none,none,"0","0")
+		attribute("RU_WSH_THR", "Исполнение", option,"%s", no, none,"0.0", "0.0")
+		{
+			value("", 2)
+			value("1", 0)
+			value("2", 0)
+		}
+		
+		attribute("DELETE_W_k", "Класс точности", option,"%s", no, none,"0.0", "0.0")
+		{
+			value("", 2)
+			value("A", 0)
+			value("B", 0)
+			value("C", 0)
+		}
+		
+		attribute("DELETE_W_m", "Сталь марки", string, "%s", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		
+		attribute("DELETE_W_ki", "Климатическое исполнение (ГОСТ 52646-2006)", option,"%s", no, none,"0.0", "0.0")
+		{
+			value("", 2)
+			value("У", 0)
+			value("ХЛ", 0)
+		}
+		
+		attribute("RU_WSH_TRT", "Вид и толщина покрытия,мкм", string, "%s", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		attribute("RU_WSH_CMM", "Примечание", string, "%s", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		attribute("","",label,"%s",none,none,"0","0")
+		attribute("","Шайба пружинная",label,"%s",none,none,"0","0")
+		attribute("RU_SPW_SPF", "Исполнение", option,"%s", no, none,"0.0", "0.0")
+		{
+			value("", 2)
+			value("1", 0)
+			value("2", 0)
+		}
+		attribute("RU_SPW_TYP", "Тип ", option,"%s", no, none,"0.0", "0.0")
+		{
+			value("", 2)
+			value("Н", 0)
+			value("Т", 0)
+			value("ОТ", 0)
+			value("Л", 0)
+		}
+		attribute("DELETE_Wp_m", "Сталь марки", string, "%s", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		attribute("RU_SPW_TRT", "Вид и толщина покрытия,мкм", string, "%s", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		attribute("RU_SPW_CMM", "Примечание", string, "%s", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+	}
+	
+modify(1)
+}
+
+/***************************************************************************/
+/* Common drawing attributes*/
+/***************************************************************************/
+
+/***************************************************************************/
+/* Drawing attributes - single part */
+/***************************************************************************/
+
+singledrawing(0,"j_Single_part_drawing")
+{
+	tab_page("RU_TAB_TTB","Заполнение штампа",11)
+	
+modify(1)
+}
+
+/***************************************************************************/
+/* Drawing attributes - assembly */
+/***************************************************************************/
+
+assemblydrawing(0,"j_Assembly_drawing")
+{
+	tab_page("RU_TAB_TTB","Заполнение штампа",11)
+
+modify(1)
+}
+
+/***************************************************************************/
+/* Drawing attributes - GA */
+/***************************************************************************/
+
+gadrawing(0,"j_GA_drawing")
+{
+	tab_page("RU_TAB_TTB","789 Заполнение штампа",11)
+
+modify(1)
+}
+	
+/***************************************************************************/
+/* Drawing attributes - multi */
+/***************************************************************************/
+
+multidrawing(0,"j_Multi_drawing")
+{
+	tab_page("RU_TAB_TTB","Заполнение штампа",11)
+
+modify(1)
+}
+
+/***************************************************************************/
+/* Drawing attributes - Cast Unit drawing */
+/***************************************************************************/
+
+castunitdrawing(0,"j_Cast_Unit_drawing")
+{
+	tab_page("RU_TAB_TTB","Заполнение штампа",11)
+	tab_page("RU_TAB_SKJ","Спецификация КЖИ",87)
+modify(1)
+}
+
+/***************************************************************************/
+/* Project attributes */
+/***************************************************************************/
+project(0,"j_Project")
+{
+	tab_page("","Основная надпись",10)
+	{
+		picture("rus_Forma_F3_project", 0, 0, 20, 125)
+		parameter("", "RU_PTB27", string, text, 640, 95, 1020)
+		parameter("", "RU_PTB1", string, text, 640, 157, 1020)
+		parameter("", "RU_PTB8", string, text, 1560, 395, 80)
+		parameter("", "RU_PTB6", string, text, 1275, 395, 80)
+		parameter("", "RU_PTB9_3", string, text, 1275, 533, 400)
+		parameter("", "RU_PTB9_2", string, text, 1275, 493, 400)
+		parameter("", "RU_PTB9_1", string, text, 1275, 453, 400)
+		parameter("", "RU_PTB2_3", string, text, 640, 412, 575)
+		parameter("", "RU_PTB2_2", string, text, 640, 372, 575)
+		parameter("", "RU_PTB2_1", string, text, 640, 337, 575)	
+		parameter("", "RU_PTB3_4", string, text, 640, 290, 1020)		
+		parameter("", "RU_PTB3_3", string, text, 640, 265, 1020)
+		parameter("", "RU_PTB3_2", string, text, 640, 240, 1020)
+		parameter("", "RU_PTB3_1", string, text, 640, 215, 1020)
+		attribute("RU_PTB_OUT", "", option,"%s", no, none,"0.0", "0.0",440,215,150)
+			{
+				value("По строкам", 1)
+				value("Объединить", 0)
+			}
+		parameter("", "RU_PTB_LNM11", string, text, 234, 533, 140)
+		parameter("", "RU_PTB_POS11", string, text, 52, 533, 140)
+		parameter("", "RU_PTB_LNM10", string, text, 234, 493, 140)
+		parameter("", "RU_PTB_POS10", string, text, 52, 493, 140)
+		parameter("", "RU_PTB_LNM9", string, text, 234, 453, 140)
+		parameter("", "RU_PTB_POS9", string, text, 52, 453, 140)
+		parameter("", "RU_PTB_LNM8", string, text, 234, 412, 140)
+		parameter("", "RU_PTB_POS8", string, text, 52, 412, 140)
+		parameter("", "RU_PTB_LNM7", string, text, 234, 372, 140)
+		parameter("", "RU_PTB_POS7", string, text, 52, 372, 140)
+		parameter("", "RU_PTB_LNM6", string, text, 234, 337, 140)
+		parameter("", "RU_PTB_POS6", string, text, 52, 337, 140)
+		attribute("", "Данные для титульного листа", label, "%s", no, none, "0.0", "0.0",30,586,1000)
+		picture("ru_line",10, 2, 200, 500)
+		attribute("", "Наименование документа", label, "%s", no, none, "0.0", "0.0",30,616,10)
+		parameter("", "RU_PTB_TTL1", string, text, 320, 616,1000)
+		attribute("", "Должность", label, "%s", no, none, "0.0", "0.0",30,646,10)			
+		attribute("", "Фамилия", label, "%s", no, none, "0.0", "0.0",320,646,10)
+		attribute("", "Должность", label, "%s", no, none, "0.0", "0.0",30,676,10)
+		attribute("", "Фамилия", label, "%s", no, none, "0.0", "0.0",320,676,10)			
+		parameter("", "RU_PTB_TTL11_1", string, text, 430,646, 140)
+		parameter("", "RU_PTB_TTL9_1", string, text, 160, 646, 140)
+		parameter("", "RU_PTB_TTL11_2", string, text, 430, 676, 140)
+		parameter("", "RU_PTB_TTL9_2", string, text, 160, 676, 140)
+
+		picture("rus_Nomer_lista_project", 0, 0, 1532, 0)
+		attribute("","Номер листа",label,"%s",none,none,"0","0", 1440, 10)
+		attribute("RU_PTB_SHT_NMB_ADD", "", option,"%s", no, none,"0.0", "0.0",1602,10,80)
+			{
+				value("Да", 2)
+				value("Нет", 0)
+			}
+	}
+	tab_page("","Свойства проекта",11)
+	{
+		attribute("RU_PPP_LNG", "Язык таблиц", option,"%s", no, none,"0.0", "0.0")
+		{
+			value(" ", 2)
+			value("rus", 0)
+			value("eng", 0)
+			value("rus/eng", 0)
+			value("ukr", 0)
+			value("ukr/eng", 0)
+			value("kaz", 0)
+			value("kaz/eng", 0)
+		}
+		attribute("", "Влияет на массу в таблицах КМД", label, "%s", no, none, "0.0", "0.0")
+		attribute("RU_PPP_SRF", "Наплавка, %", string, "%d", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}   
+		attribute("RU_PPP_CUT", "Раскрой, %", string, "%d", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		attribute("", "Влияет на таблицы ЖБИ", label, "%s", no, none, "0.0", "0.0")
+		attribute("RU_PSK_WGH", "Масса в спецификации", option,"%s", no, none,"0.0", "0.0")
+		{
+			value("Стандартная", 2)
+			value("Расчётная", 0)
+		}
+		attribute("RU_PSK_TTL", "Вывод наименования", option,"%s", no, none,"0.0", "0.0")
+		{
+			value("Стандартно", 2)
+			value("По ГОСТ 34028-2016", 0)
+		}
+
+	}
+	tab_page("","СМ Названия",12)
+	{
+		attribute("", "Названия элементов конструкций для спецификации металлопроката по ГОСТ 21.502 форма 2", label, "%s", no, none, "0.0", "0.0")
+		attribute("DELETE_cm_kat_5", "5:", string, "%s", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}   
+		attribute("DELETE_cm_kat_6", "6:", string, "%s", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		attribute("DELETE_cm_kat_7", "7:", string, "%s", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		attribute("DELETE_cm_kat_8", "8:", string, "%s", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		attribute("DELETE_cm_kat_9", "9:", string, "%s", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		attribute("DELETE_cm_kat_10", "10:", string, "%s", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		attribute("DELETE_cm_kat_11", "11:", string, "%s", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		attribute("DELETE_cm_kat_12", "12:", string, "%s", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		attribute("DELETE_cm_kat_13", "13:", string, "%s", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		attribute("DELETE_cm_kat_14", "14:", string, "%s", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		attribute("DELETE_cm_kat_15", "15:", string, "%s", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		attribute("DELETE_cm_kat_16", "16:", string, "%s", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		attribute("DELETE_cm_kat_17", "17:", string, "%s", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		attribute("DELETE_cm_kat_18", "18:", string, "%s", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+
+		}
+	}
+
+modify(1)
+}
+
+/***************************************************************************/
+/* Phase attributes */
+/***************************************************************************/
+phase(0,"Phase")
+{
+    attribute("RU_PHS_NMB", "Шифр стадии", string, "%s", no, none, "0.0", "0.0") 
+    {
+        value("", 0)
+    }
+    attribute("RU_PHS_NAM", "Название стадии", string, "%s", no, none, "0.0", "0.0") 
+    {
+        value("", 0)
+    }
+	attribute("RU_PHS_LOT", "Партия", string, "%s", no, none, "0.0", "0.0") 
+    {
+        value("", 0)
+    }
+
+}
+
+/***************************************************************************/
+/* Reference model attributes */
+/***************************************************************************/
+
+/***************************************************************************/
+/* Reference object attributes                                             */
+/***************************************************************************/
+
+/***************************************************************************/
+/* Assembly attributes */
+/***************************************************************************/
+
+/***************************************************************************/
+/* Precast cast unit attributes */
+/***************************************************************************/
+
+/***************************************************************************/
+/* Cast in place cast unit attributes */
+/***************************************************************************/
+insituassembly(0, "jd_CastInPlaceCastUnit")
+{
+	tab_page("","Нагрузки на фундаменты",93)
+	{
+		attribute("RU_FN2_LOA_NMB1", "Номер загружения 1", float, "%d", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		
+		attribute("RU_FN2_N1", "N,кН", float, "%d", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		
+		attribute("RU_FN2_MX1", "Mx,кН*м", float, "%d", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		
+		attribute("RU_FN2_HX1", "Hx,кН", float, "%d", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		
+		attribute("RU_FN2_MY1", "My,кН*м", float, "%d", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		
+		attribute("RU_FN2_HY1", "Hy,кН", float, "%d", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		
+		attribute("","",label,"%s",none,none,"0","0", 20, 0)
+		attribute("RU_FN2_LOA_NMB2", "Номер загружения 2", float, "%d", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		
+		attribute("RU_FN2_N2", "N,кН", float, "%d", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		
+		attribute("RU_FN2_MX2", "Mx,кН*м", float, "%d", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		
+		attribute("RU_FN2_HX2", "Hx,кН", float, "%d", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		
+		attribute("RU_FN2_MY2", "My,кН*м", float, "%d", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+		
+		attribute("RU_FN2_HY2", "Hy,кН", float, "%d", no, none, "0.0", "0.0")
+		{
+			value("", 0)
+		}
+	} 
+	
+modify(1)
+}
+
+/***************************************************************************/
+/* Grid attributes                                                         */
+/***************************************************************************/
+
+/***************************************************************************/
+/* Grid plane attributes                                                   */
+/***************************************************************************/
+
+/***************************************************************************/
+/* Task attributes                                                         */
+/***************************************************************************/
+
+/***************************************************************************/
+/* Pour Object Attributes                                                  */
+/***************************************************************************/
+
+/***************************************************************************/
+/* Pour Break Attributes                                                   */
+/***************************************************************************/
+/***************************************************************************/
+/* Item (BREP) attributes                                                  */
+/***************************************************************************/
+item(0,"j_Item")
+{
+	tab_page("RU_TAB_BOE","Ведомость элементов",89)
+	tab_page("RU_TAB_BOM","СМ",88) 
+
+ modify(1)
+}
+
+/***************************************************************************/
+/* Concrete item (BREP) attributes                                         */
+/***************************************************************************/
+
